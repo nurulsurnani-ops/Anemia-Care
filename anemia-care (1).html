@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anemia Care – Deteksi Dini & Edukasi Anemia</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #4fa8d5;
+    --sky-light: #a8d8ef;
+    --sky-pale: #e4f4fb;
+    --sky-deep: #2980b9;
+    --mint: #7ecdc4;
+    --blush: #f7c5d0;
+    --rose: #e87d96;
+    --cream: #fdf9f4;
+    --white: #ffffff;
+    --text-dark: #1a2a38;
+    --text-mid: #3d5a6e;
+    --text-soft: #7a9eb5;
+    --border: #cfe8f5;
+    --shadow: 0 8px 32px rgba(79,168,213,0.13);
+    --shadow-soft: 0 2px 16px rgba(79,168,213,0.08);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND BLOBS ── */
+  .bg-blobs {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.35;
+    animation: floatBlob 12s ease-in-out infinite;
+  }
+  .blob-1 { width:480px;height:480px; background:var(--sky-light); top:-120px; right:-100px; animation-delay:0s; }
+  .blob-2 { width:320px;height:320px; background:var(--blush); bottom:100px; left:-80px; animation-delay:4s; }
+  .blob-3 { width:260px;height:260px; background:var(--mint); bottom:40%; right:10%; animation-delay:8s; }
+  @keyframes floatBlob {
+    0%,100% { transform:translateY(0) scale(1); }
+    50% { transform:translateY(-30px) scale(1.05); }
+  }
+
+  /* ── WRAPPER ── */
+  .app { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px; background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.35rem; font-weight: 900; color: var(--sky-deep);
+    letter-spacing: -0.5px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--sky), var(--rose));
+    border-radius: 10px; display: grid; place-items: center;
+    font-size: 1.1rem; box-shadow: 0 4px 12px rgba(79,168,213,0.35);
+  }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    font-size: 0.88rem; font-weight: 700; color: var(--text-mid);
+    text-decoration: none; padding: 7px 16px; border-radius: 30px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--sky-pale); color: var(--sky-deep); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep)) !important;
+    color: white !important; box-shadow: 0 4px 14px rgba(79,168,213,0.4);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79,168,213,0.5) !important; }
+
+  /* ── SECTIONS ── */
+  section { display: none; }
+  section.active { display: block; }
+
+  /* ══════════════════════════════
+     HERO
+  ══════════════════════════════ */
+  #home {
+    min-height: calc(100vh - 74px);
+    display: none; flex-direction: column;
+    padding: 60px 40px 40px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  #home.active { display: flex; }
+
+  .hero-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center; flex: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sky-pale); color: var(--sky-deep);
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.5px;
+    padding: 6px 14px; border-radius: 30px;
+    border: 1px solid var(--border); margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.15; color: var(--text-dark);
+    margin-bottom: 18px;
+  }
+  .hero-title .accent { color: var(--sky-deep); font-style: italic; }
+  .hero-desc {
+    font-size: 1.02rem; color: var(--text-mid);
+    line-height: 1.7; margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    color: white; font-weight: 800; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: 50px;
+    border: none; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(79,168,213,0.4);
+    transition: all 0.25s; font-family: 'Nunito', sans-serif;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(79,168,213,0.5); }
+  .btn-secondary {
+    background: white; color: var(--sky-deep);
+    font-weight: 800; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: 50px;
+    border: 2px solid var(--border); cursor: pointer;
+    box-shadow: var(--shadow-soft); transition: all 0.25s;
+    font-family: 'Nunito', sans-serif;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--sky); background: var(--sky-pale); }
+
+  /* Stats strip */
+  .stats-strip {
+    display: flex; gap: 24px; margin-top: 40px;
+    padding-top: 32px; border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 1.5rem; font-weight: 900; color: var(--sky-deep); }
+  .stat-lbl { font-size: 0.75rem; color: var(--text-soft); font-weight: 600; margin-top: 2px; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-card {
+    background: white; border-radius: 28px;
+    padding: 32px; box-shadow: 0 20px 60px rgba(79,168,213,0.18);
+    width: 100%; max-width: 360px;
+    border: 1px solid var(--border);
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+  @keyframes cardFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hc-title {
+    font-size: 0.8rem; font-weight: 800; color: var(--text-soft);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 20px;
+  }
+  .hc-symptom-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .hc-symptom {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; font-weight: 600; color: var(--text-mid);
+    background: var(--sky-pale); border-radius: 10px; padding: 10px 14px;
+  }
+  .hc-symptom .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--sky); flex-shrink: 0;
+  }
+  .hc-symptom.active { background: linear-gradient(135deg, var(--sky-pale), #d0edf9); }
+  .hc-symptom.active .dot { background: var(--rose); }
+  .hc-result {
+    background: linear-gradient(135deg, #e8f7ff, #d6f0fa);
+    border-radius: 14px; padding: 16px;
+    border-left: 4px solid var(--sky);
+  }
+  .hc-result-label { font-size: 0.72rem; font-weight: 800; color: var(--sky-deep); text-transform: uppercase; letter-spacing: 0.5px; }
+  .hc-result-text { font-size: 1rem; font-weight: 800; color: var(--text-dark); margin-top: 4px; }
+  .hc-result-sub { font-size: 0.78rem; color: var(--text-soft); margin-top: 2px; }
+
+  /* Floating badges */
+  .float-badge {
+    position: absolute;
+    background: white; border-radius: 14px; padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    font-size: 0.78rem; font-weight: 800; color: var(--text-mid);
+    display: flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border);
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+  .float-badge-1 { top: -10px; left: -30px; animation-delay: 1s; }
+  .float-badge-2 { bottom: 30px; right: -20px; animation-delay: 3s; }
+  .float-badge .icon-badge { font-size: 1.1rem; }
+
+  /* ══════════════════════════════
+     EDUKASI
+  ══════════════════════════════ */
+  #edukasi { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+
+  .page-header { text-align: center; margin-bottom: 48px; }
+  .page-header .badge {
+    display: inline-block; background: var(--sky-pale); color: var(--sky-deep);
+    font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 6px 14px; border-radius: 30px; margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .page-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: var(--text-dark); margin-bottom: 10px;
+  }
+  .page-header p { color: var(--text-soft); font-size: 1rem; }
+
+  .edu-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .edu-card {
+    background: white; border-radius: var(--radius);
+    padding: 28px; border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.25s;
+  }
+  .edu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .edu-card.full-width { grid-column: 1 / -1; }
+  .edu-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .edu-icon.blue { background: var(--sky-pale); }
+  .edu-icon.rose { background: #fde8ed; }
+  .edu-icon.mint { background: #e2f7f5; }
+  .edu-icon.gold { background: #fef3e2; }
+  .edu-card h3 { font-size: 1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+  .edu-card p { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+  .edu-list { list-style: none; margin-top: 10px; }
+  .edu-list li {
+    font-size: 0.87rem; color: var(--text-mid); padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .edu-list li:last-child { border-bottom: none; }
+  .edu-list li::before { content: '→'; color: var(--sky); font-weight: 900; font-size: 0.8rem; flex-shrink: 0; }
+
+  /* Food grid */
+  .food-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .food-item {
+    background: var(--sky-pale); border-radius: 12px;
+    padding: 14px 10px; text-align: center;
+    border: 1px solid var(--border); transition: all 0.2s;
+  }
+  .food-item:hover { background: white; box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+  .food-item .fi-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .food-item .fi-name { font-size: 0.75rem; font-weight: 700; color: var(--text-mid); }
+  .food-item .fi-mg { font-size: 0.68rem; color: var(--sky-deep); font-weight: 800; margin-top: 2px; }
+
+  /* ══════════════════════════════
+     DETEKSI (FORM)
+  ══════════════════════════════ */
+  #deteksi { max-width: 680px; margin: 0 auto; padding: 60px 40px; }
+
+  .form-card {
+    background: white; border-radius: var(--radius);
+    padding: 40px; border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  /* Step indicator */
+  .steps { display: flex; align-items: center; gap: 0; margin-bottom: 36px; }
+  .step {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    flex: 1; position: relative;
+  }
+  .step::after {
+    content: ''; position: absolute; top: 16px; left: 50%;
+    width: 100%; height: 2px; background: var(--border); z-index: 0;
+  }
+  .step:last-child::after { display: none; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--border); color: var(--text-soft);
+    font-size: 0.8rem; font-weight: 800;
+    display: grid; place-items: center; z-index: 1;
+    transition: all 0.3s;
+  }
+  .step.active .step-num { background: var(--sky); color: white; box-shadow: 0 0 0 4px rgba(79,168,213,0.2); }
+  .step.done .step-num { background: var(--mint); color: white; }
+  .step-label { font-size: 0.68rem; font-weight: 700; color: var(--text-soft); text-align: center; }
+  .step.active .step-label { color: var(--sky-deep); }
+
+  /* Step panels */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; animation: fadeInUp 0.4s ease; }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-title { font-size: 1.15rem; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+  .step-sub { font-size: 0.85rem; color: var(--text-soft); margin-bottom: 24px; }
+
+  .field { margin-bottom: 20px; }
+  label { display: block; font-size: 0.83rem; font-weight: 800; color: var(--text-mid); margin-bottom: 6px; }
+  input[type="text"], input[type="number"] {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif; font-size: 0.92rem; color: var(--text-dark);
+    background: var(--sky-pale); transition: all 0.2s; outline: none;
+  }
+  input:focus { border-color: var(--sky); background: white; box-shadow: 0 0 0 4px rgba(79,168,213,0.12); }
+  .input-hint { font-size: 0.72rem; color: var(--text-soft); margin-top: 4px; }
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Gejala checklist */
+  .symptom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .symptom-check {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--sky-pale); border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer;
+    transition: all 0.2s; user-select: none;
+  }
+  .symptom-check:hover { border-color: var(--sky); }
+  .symptom-check.checked {
+    background: linear-gradient(135deg, var(--sky-pale), #c8e8f7);
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(79,168,213,0.15);
+  }
+  .symptom-check input { display: none; }
+  .check-box {
+    width: 20px; height: 20px; border-radius: 6px;
+    border: 2px solid var(--border); background: white;
+    display: grid; place-items: center; flex-shrink: 0;
+    font-size: 0.7rem; transition: all 0.2s;
+  }
+  .symptom-check.checked .check-box {
+    background: var(--sky); border-color: var(--sky); color: white;
+  }
+  .check-icon { font-size: 1.2rem; }
+  .check-label { font-size: 0.83rem; font-weight: 700; color: var(--text-mid); }
+
+  /* Hb slider */
+  .hb-display {
+    text-align: center; padding: 20px;
+    background: var(--sky-pale); border-radius: 14px; margin-bottom: 14px;
+  }
+  .hb-val { font-size: 2.5rem; font-weight: 900; color: var(--sky-deep); line-height: 1; }
+  .hb-unit { font-size: 0.85rem; color: var(--text-soft); margin-top: 4px; font-weight: 700; }
+  input[type="range"] {
+    width: 100%; -webkit-appearance: none; height: 6px;
+    background: var(--border); border-radius: 10px; outline: none;
+    margin-bottom: 8px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--sky);
+    cursor: pointer; box-shadow: 0 4px 10px rgba(79,168,213,0.4);
+    border: 3px solid white;
+  }
+  .hb-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-soft); font-weight: 700; }
+
+  /* Hb known */
+  .hb-option {
+    display: flex; gap: 10px; margin-bottom: 16px;
+  }
+  .hb-opt-btn {
+    flex: 1; padding: 10px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--sky-pale);
+    font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 800;
+    color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+  }
+  .hb-opt-btn.active { background: var(--sky); color: white; border-color: var(--sky); }
+
+  /* Form nav btns */
+  .form-btns { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+  .btn-form-back {
+    background: white; color: var(--text-mid); font-weight: 800;
+    font-size: 0.9rem; padding: 12px 24px; border-radius: 50px;
+    border: 1.5px solid var(--border); cursor: pointer;
+    font-family: 'Nunito', sans-serif; transition: all 0.2s;
+  }
+  .btn-form-back:hover { border-color: var(--sky); color: var(--sky-deep); }
+  .btn-form-next {
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    color: white; font-weight: 800; font-size: 0.9rem;
+    padding: 12px 28px; border-radius: 50px; border: none;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 16px rgba(79,168,213,0.4); transition: all 0.2s;
+    margin-left: auto;
+  }
+  .btn-form-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,168,213,0.5); }
+
+  /* ══════════════════════════════
+     HASIL
+  ══════════════════════════════ */
+  #hasil { max-width: 720px; margin: 0 auto; padding: 60px 40px; }
+
+  .result-hero {
+    border-radius: var(--radius); padding: 40px;
+    text-align: center; margin-bottom: 24px; position: relative; overflow: hidden;
+  }
+  .result-hero::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.06;
+    background-image: radial-gradient(circle at 30% 40%, white 0%, transparent 60%);
+  }
+  .result-status-icon { font-size: 3.5rem; margin-bottom: 16px; }
+  .result-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 5px 14px; border-radius: 30px; margin-bottom: 14px;
+    background: rgba(255,255,255,0.25); color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .result-name { font-size: 1rem; font-weight: 700; opacity: 0.85; color: white; margin-bottom: 8px; }
+  .result-title { font-family: 'DM Serif Display', serif; font-size: 2rem; color: white; margin-bottom: 10px; line-height: 1.2; }
+  .result-desc { font-size: 0.92rem; color: rgba(255,255,255,0.85); line-height: 1.6; max-width: 480px; margin: 0 auto; }
+
+  /* Score bar */
+  .score-section {
+    background: white; border-radius: var(--radius); padding: 24px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-soft); margin-bottom: 20px;
+  }
+  .score-label { font-size: 0.8rem; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .score-bar { height: 12px; background: var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .score-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
+  .score-info { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-soft); font-weight: 700; }
+  .score-num { font-size: 1.4rem; font-weight: 900; color: var(--text-dark); }
+
+  /* Result items */
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .result-item {
+    background: white; border-radius: var(--radius-sm); padding: 20px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-soft);
+  }
+  .ri-icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .ri-label { font-size: 0.72rem; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+  .ri-val { font-size: 1rem; font-weight: 800; color: var(--text-dark); }
+
+  /* Rekomendasi */
+  .reko-card {
+    background: white; border-radius: var(--radius); padding: 28px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-soft); margin-bottom: 20px;
+  }
+  .reko-title { font-size: 0.95rem; font-weight: 800; color: var(--text-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .reko-list { display: flex; flex-direction: column; gap: 10px; }
+  .reko-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border-radius: var(--radius-sm);
+    background: var(--sky-pale); border: 1px solid var(--border);
+    font-size: 0.87rem; color: var(--text-mid); font-weight: 600; line-height: 1.5;
+  }
+  .reko-item .ri { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* Saran periksa */
+  .saran-box {
+    background: linear-gradient(135deg, #fff8e1, #fff3cd);
+    border-radius: var(--radius-sm); padding: 20px;
+    border-left: 4px solid #f59e0b; margin-bottom: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .saran-box .icon { font-size: 1.5rem; flex-shrink: 0; }
+  .saran-box h4 { font-size: 0.9rem; font-weight: 800; color: #92400e; margin-bottom: 4px; }
+  .saran-box p { font-size: 0.82rem; color: #a16207; line-height: 1.55; }
+
+  .result-action { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+
+  /* ══════════════════════════════
+     CHATBOT
+  ══════════════════════════════ */
+  #chatbot { max-width: 680px; margin: 0 auto; padding: 60px 40px; }
+
+  .chat-container {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+    overflow: hidden; display: flex; flex-direction: column; height: 580px;
+  }
+  .chat-header {
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    padding: 18px 24px; display: flex; align-items: center; gap: 14px;
+  }
+  .chat-avatar {
+    width: 42px; height: 42px; background: rgba(255,255,255,0.2);
+    border-radius: 12px; display: grid; place-items: center;
+    font-size: 1.3rem; border: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name { font-weight: 800; color: white; font-size: 0.95rem; }
+  .chat-header-status { font-size: 0.75rem; color: rgba(255,255,255,0.75); font-weight: 600; }
+  .chat-status-dot {
+    width: 8px; height: 8px; background: #6ee7b7;
+    border-radius: 50%; display: inline-block; margin-right: 5px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px; display: flex;
+    flex-direction: column; gap: 14px; scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  .msg-row { display: flex; gap: 8px; align-items: flex-end; max-width: 85%; }
+  .msg-row.user { margin-left: auto; flex-direction: row-reverse; }
+  .msg-avatar {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--sky-pale);
+    display: grid; place-items: center; font-size: 0.85rem; flex-shrink: 0;
+    border: 1.5px solid var(--border);
+  }
+  .msg-bubble {
+    padding: 11px 15px; border-radius: 16px;
+    font-size: 0.88rem; line-height: 1.6; font-weight: 600; color: var(--text-dark);
+    background: var(--sky-pale); border: 1px solid var(--border);
+  }
+  .msg-row.user .msg-bubble {
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    color: white; border: none;
+  }
+  .msg-time { font-size: 0.65rem; color: var(--text-soft); margin-top: 4px; text-align: right; }
+  .msg-row.user .msg-time { text-align: right; }
+  .msg-col { display: flex; flex-direction: column; }
+  .msg-row.user .msg-col { align-items: flex-end; }
+
+  /* Quick replies */
+  .quick-replies { padding: 12px 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .qr {
+    background: var(--sky-pale); color: var(--sky-deep);
+    font-size: 0.78rem; font-weight: 700; padding: 7px 14px;
+    border-radius: 30px; cursor: pointer; border: 1.5px solid var(--border);
+    font-family: 'Nunito', sans-serif; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .qr:hover { background: var(--sky); color: white; border-color: var(--sky); }
+
+  .chat-input-area {
+    padding: 14px 20px; border-top: 1px solid var(--border);
+    display: flex; gap: 10px; align-items: flex-end; background: white;
+  }
+  #chatInput {
+    flex: 1; padding: 11px 16px; border-radius: 50px;
+    border: 1.5px solid var(--border); background: var(--sky-pale);
+    font-family: 'Nunito', sans-serif; font-size: 0.88rem; color: var(--text-dark);
+    outline: none; transition: all 0.2s;
+    resize: none; overflow: hidden;
+  }
+  #chatInput:focus { border-color: var(--sky); background: white; box-shadow: 0 0 0 3px rgba(79,168,213,0.12); }
+  .btn-send {
+    width: 42px; height: 42px; background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    color: white; border: none; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(79,168,213,0.35); transition: all 0.2s; flex-shrink: 0;
+  }
+  .btn-send:hover { transform: scale(1.08); }
+
+  /* Typing indicator */
+  .typing { display: flex; align-items: center; gap: 5px; padding: 12px 15px; }
+  .typing span {
+    width: 7px; height: 7px; background: var(--sky);
+    border-radius: 50%; animation: typingBounce 1.2s infinite;
+    opacity: 0.6;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); opacity:0.4; }
+    30% { transform: translateY(-8px); opacity:1; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 32px 40px;
+    border-top: 1px solid var(--border); color: var(--text-soft);
+    font-size: 0.78rem; font-weight: 600;
+    background: rgba(255,255,255,0.5);
+  }
+  footer span { color: var(--sky-deep); font-weight: 800; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    #home { padding: 40px 20px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 32px; }
+    .hero-visual { display: none; }
+    .edu-cards { grid-template-columns: 1fr; }
+    .food-grid { grid-template-columns: repeat(3, 1fr); }
+    .result-grid { grid-template-columns: 1fr; }
+    .symptom-grid { grid-template-columns: 1fr; }
+    .input-row { grid-template-columns: 1fr; }
+    #edukasi, #deteksi, #hasil, #chatbot { padding: 40px 20px; }
+    .form-card { padding: 24px; }
+    .stats-strip { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="app">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">🩸</div>
+      Anemia Care
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('home')">Beranda</a>
+      <a href="#" onclick="showSection('edukasi')">Edukasi</a>
+      <a href="#" onclick="showSection('deteksi')">Cek Risiko</a>
+      <a href="#" onclick="showSection('chatbot')">Konsultasi</a>
+      <a href="#" onclick="showSection('deteksi')" class="nav-cta">Cek Sekarang ✦</a>
+    </div>
+  </nav>
+
+  <!-- ══ BERANDA ══ -->
+  <section id="home" class="active">
+    <div class="hero-layout">
+      <div class="hero-content">
+        <div class="hero-badge">✦ Untuk Remaja Putri</div>
+        <h1 class="hero-title">
+          Kenali Anemia,<br>
+          <span class="accent">Jaga Energimu</span>
+        </h1>
+        <p class="hero-desc">
+          Deteksi dini risiko anemia dengan mudah, dapatkan rekomendasi menu tinggi zat besi,
+          dan konsultasi gizi secara interaktif. Gratis untuk semua remaja putri Indonesia.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showSection('deteksi')">
+            🔍 Cek Risiko Anemia
+          </button>
+          <button class="btn-secondary" onclick="showSection('edukasi')">
+            📚 Belajar dulu
+          </button>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-num">1 dari 3</div>
+            <div class="stat-lbl">Remaja Putri<br>berisiko anemia</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Hb &lt;12</div>
+            <div class="stat-lbl">Batas kadar<br>hemoglobin normal</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Gratis &<br>mudah digunakan</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="float-badge float-badge-1">
+          <span class="icon-badge">💡</span> Edukasi Interaktif
+        </div>
+        <div class="hero-card">
+          <div class="hc-title">Gejala Umum Anemia</div>
+          <div class="hc-symptom-list">
+            <div class="hc-symptom active">
+              <div class="dot"></div> Sering lemas & mudah lelah
+            </div>
+            <div class="hc-symptom active">
+              <div class="dot"></div> Pusing atau kepala berputar
+            </div>
+            <div class="hc-symptom">
+              <div class="dot"></div> Wajah tampak pucat
+            </div>
+            <div class="hc-symptom active">
+              <div class="dot"></div> Sulit berkonsentrasi
+            </div>
+            <div class="hc-symptom">
+              <div class="dot"></div> Sesak napas ringan
+            </div>
+          </div>
+          <div class="hc-result">
+            <div class="hc-result-label">📊 Indikasi Awal</div>
+            <div class="hc-result-text">Risiko Anemia Sedang</div>
+            <div class="hc-result-sub">Disarankan melakukan pemeriksaan Hb</div>
+          </div>
+        </div>
+        <div class="float-badge float-badge-2">
+          <span class="icon-badge">🥬</span> Rekomendasi Menu
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUKASI ══ -->
+  <section id="edukasi">
+    <div class="page-header">
+      <div class="badge">📚 Edukasi Gizi</div>
+      <h2>Kenali Anemia Lebih Dekat</h2>
+      <p>Informasi penting tentang anemia yang perlu kamu tahu sebagai remaja putri</p>
+    </div>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <div class="edu-icon blue">🩸</div>
+        <h3>Apa itu Anemia?</h3>
+        <p>Anemia adalah kondisi saat kadar hemoglobin (Hb) dalam darah di bawah normal. Pada remaja putri, normal Hb ≥12 g/dL. Anemia menyebabkan sel tubuh kurang mendapat oksigen yang cukup.</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon rose">⚠️</div>
+        <h3>Mengapa Remaja Putri Lebih Rentan?</h3>
+        <ul class="edu-list">
+          <li>Menstruasi rutin menyebabkan kehilangan zat besi</li>
+          <li>Pola makan sering tidak teratur</li>
+          <li>Diet ketat yang tidak tepat</li>
+          <li>Pertumbuhan cepat membutuhkan lebih banyak nutrisi</li>
+          <li>Kurang konsumsi makanan kaya zat besi</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon gold">🔔</div>
+        <h3>Gejala yang Perlu Diwaspadai</h3>
+        <ul class="edu-list">
+          <li>Mudah lelah, lemas, tidak bertenaga</li>
+          <li>Wajah, bibir, atau kuku tampak pucat</li>
+          <li>Sering pusing, terutama saat berdiri</li>
+          <li>Sesak napas saat aktivitas ringan</li>
+          <li>Sulit fokus dan konsentrasi saat belajar</li>
+          <li>Denyut jantung terasa cepat</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon mint">💊</div>
+        <h3>Dampak jika Tidak Ditangani</h3>
+        <ul class="edu-list">
+          <li>Produktivitas dan prestasi belajar menurun</li>
+          <li>Daya tahan tubuh melemah</li>
+          <li>Pertumbuhan terhambat</li>
+          <li>Risiko komplikasi kehamilan di masa depan</li>
+          <li>Gangguan konsentrasi berkepanjangan</li>
+        </ul>
+      </div>
+      <div class="edu-card full-width">
+        <div class="edu-icon blue">🥗</div>
+        <h3>Makanan Tinggi Zat Besi yang Dianjurkan</h3>
+        <p style="margin-bottom: 14px; font-size: 0.87rem; color: var(--text-soft);">Konsumsi secara rutin untuk mencegah dan mengatasi anemia. Kombinasikan dengan vitamin C agar penyerapan zat besi lebih optimal!</p>
+        <div class="food-grid">
+          <div class="food-item"><div class="fi-icon">🫀</div><div class="fi-name">Hati Ayam</div><div class="fi-mg">~9 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🥩</div><div class="fi-name">Daging Merah</div><div class="fi-mg">~2.7 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🐟</div><div class="fi-name">Ikan Tuna</div><div class="fi-mg">~1.3 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🥬</div><div class="fi-name">Bayam</div><div class="fi-mg">~2.7 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🫘</div><div class="fi-name">Kacang Merah</div><div class="fi-mg">~2.9 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🥚</div><div class="fi-name">Telur Ayam</div><div class="fi-mg">~1.2 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🫛</div><div class="fi-name">Tempe</div><div class="fi-mg">~2.7 mg/100g</div></div>
+          <div class="food-item"><div class="fi-icon">🌰</div><div class="fi-name">Kacang Hijau</div><div class="fi-mg">~3.2 mg/100g</div></div>
+        </div>
+        <div style="margin-top: 14px; padding: 12px 16px; background: #e8f7ff; border-radius: 10px; border-left: 3px solid var(--sky); font-size: 0.82rem; color: var(--text-mid);">
+          💡 <strong>Tips:</strong> Kombinasikan dengan sumber Vitamin C seperti jeruk, jambu biji, atau tomat untuk meningkatkan penyerapan zat besi hingga 3x lipat!
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 36px;">
+      <button class="btn-primary" onclick="showSection('deteksi')">Cek Risiko Anemia Kamu →</button>
+    </div>
+  </section>
+
+  <!-- ══ DETEKSI ══ -->
+  <section id="deteksi">
+    <div class="page-header">
+      <div class="badge">🔍 Deteksi Dini</div>
+      <h2>Cek Risiko Anemia</h2>
+      <p>Isi formulir berikut untuk mengetahui tingkat risiko anemia kamu</p>
+    </div>
+    <div class="form-card">
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step active" id="step-ind-1">
+          <div class="step-num">1</div>
+          <div class="step-label">Data Diri</div>
+        </div>
+        <div class="step" id="step-ind-2">
+          <div class="step-num">2</div>
+          <div class="step-label">Gejala</div>
+        </div>
+        <div class="step" id="step-ind-3">
+          <div class="step-num">3</div>
+          <div class="step-label">Kadar Hb</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Data Diri -->
+      <div class="step-panel active" id="panel-1">
+        <div class="step-title">👋 Halo! Siapa kamu?</div>
+        <div class="step-sub">Isi data diri kamu dulu ya, supaya kami bisa memberikan hasil yang lebih personal.</div>
+        <div class="field">
+          <label>Nama Kamu</label>
+          <input type="text" id="f-nama" placeholder="Contoh: Siti Rahayu">
+        </div>
+        <div class="input-row">
+          <div class="field">
+            <label>Usia (tahun)</label>
+            <input type="number" id="f-usia" placeholder="12–21" min="10" max="30">
+          </div>
+          <div class="field">
+            <label>Tinggi Badan (cm)</label>
+            <input type="number" id="f-tb" placeholder="cth: 155">
+          </div>
+        </div>
+        <div class="field">
+          <label>Berat Badan (kg)</label>
+          <input type="number" id="f-bb" placeholder="cth: 48">
+        </div>
+        <div class="form-btns">
+          <div></div>
+          <button class="btn-form-next" onclick="goStep(2)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Gejala -->
+      <div class="step-panel" id="panel-2">
+        <div class="step-title">🔔 Gejala yang Kamu Rasakan</div>
+        <div class="step-sub">Pilih semua gejala yang kamu rasakan dalam 1 bulan terakhir (boleh pilih lebih dari satu).</div>
+        <div class="symptom-grid">
+          <label class="symptom-check" onclick="toggleCheck(this)">
+            <input type="checkbox" class="sym-check" data-score="2" value="lemas">
+            <div class="check-box">✓</div>
+            <div class="check-icon">😴</div>
+            <div class="check-label">Mudah lemas & lelah</div>
+          </label>
+          <label class="symptom-check" onclick="toggleCheck(this)">
+            <input type="checkbox" class="sym-check" data-score="2" value="pusing">
+            <div class="check-box">✓</div>
+            <div class="check-icon">💫</div>
+            <div class="check-label">Sering pusing</div>
+          </label>
+          <label class="symptom-check" onclick="toggleCheck(this)">
+            <input type="checkbox" class="sym-check" data-score="2" value="pucat">
+            <div class="check-box">✓</div>
+            <div class="check-icon">😶</div>
+            <div class="check-label">Wajah/bibir pucat</div>
+          </label>
+          <label class="symptom-check" onclick="toggleCheck(this)">
+            <input type="checkbox" class="sym-check" data-score="1" value="fokus">
+            <div class="check-box">✓</div>
+            <div class="check-icon">🧠</div>
+            <div class="check-label">Sulit konsentrasi</div>
+          </label>
+          <label class="symptom-check" onclick="toggleCheck(this)">
+            <input type="checkbox" class="sym-check" data-score="2" value="sesak">
+            <div class="check-box">✓</div>
+            <div class="check-icon">😮‍💨</div>
+            <div class="check-label">Sesak napas ringan</div>
+          </label>
+          <label class="symptom-check" onclick="toggleCheck(this)">
+            <input type="checkbox" class="sym-check" data-score="1" value="jantung">
+            <div class="check-box">✓</div>
+            <div class="check-icon">💓</div>
+            <div class="check-label">Jantung berdebar</div>
+          </label>
+        </div>
+        <div class="form-btns">
+          <button class="btn-form-back" onclick="goStep(1)">← Kembali</button>
+          <button class="btn-form-next" onclick="goStep(3)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Hb -->
+      <div class="step-panel" id="panel-3">
+        <div class="step-title">🩺 Kadar Hemoglobin (Hb)</div>
+        <div class="step-sub">Apakah kamu punya hasil pemeriksaan darah terbaru?</div>
+
+        <div class="hb-option">
+          <button class="hb-opt-btn active" id="hb-yes" onclick="toggleHbKnown(true)">Ya, saya tahu kadar Hb saya</button>
+          <button class="hb-opt-btn" id="hb-no" onclick="toggleHbKnown(false)">Tidak tahu / belum pernah periksa</button>
+        </div>
+
+        <div id="hb-slider-section">
+          <label>Geser sesuai hasil Hb kamu (g/dL)</label>
+          <div class="hb-display">
+            <div class="hb-val" id="hb-display-val">11.0</div>
+            <div class="hb-unit">g/dL</div>
+          </div>
+          <input type="range" id="hb-slider" min="6" max="16" step="0.5" value="11"
+            oninput="updateHb(this.value)">
+          <div class="hb-labels">
+            <span>6 g/dL</span>
+            <span style="color: var(--rose);">◄ &lt;12 Anemia</span>
+            <span style="color: var(--mint);">12+ Normal ►</span>
+            <span>16 g/dL</span>
+          </div>
+        </div>
+
+        <div id="hb-unknown-section" style="display:none; padding:16px; background:var(--sky-pale); border-radius:12px; font-size:0.86rem; color:var(--text-mid); line-height:1.6; border:1px solid var(--border);">
+          <strong>💡 Tidak masalah!</strong> Kami akan menilai risiko berdasarkan gejala yang kamu alami. Disarankan untuk memeriksakan kadar Hb ke puskesmas atau klinik terdekat untuk hasil yang lebih akurat.
+        </div>
+
+        <div class="form-btns">
+          <button class="btn-form-back" onclick="goStep(2)">← Kembali</button>
+          <button class="btn-form-next" onclick="processResult()" style="background: linear-gradient(135deg, var(--rose), #c0392b);">
+            🔍 Lihat Hasilku
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HASIL ══ -->
+  <section id="hasil">
+    <div id="result-container"></div>
+  </section>
+
+  <!-- ══ CHATBOT ══ -->
+  <section id="chatbot">
+    <div class="page-header">
+      <div class="badge">💬 Konsultasi Menu</div>
+      <h2>Chat dengan Ayla</h2>
+      <p>Asisten gizi virtual yang siap membantu rekomendasikan menu tinggi zat besi untukmu</p>
+    </div>
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name">Ayla – Asisten Gizi</div>
+          <div class="chat-header-status"><span class="chat-status-dot"></span>Online sekarang</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="quick-replies" id="quickReplies">
+        <button class="qr" onclick="sendQuick(this)">Makanan untuk anemia?</button>
+        <button class="qr" onclick="sendQuick(this)">Saya sering pusing 😕</button>
+        <button class="qr" onclick="sendQuick(this)">Menu seminggu tinggi Fe</button>
+        <button class="qr" onclick="sendQuick(this)">Vitamin C apa yang bagus?</button>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Tanya apa saja soal anemia dan gizi..." 
+          onkeydown="if(event.key==='Enter') sendChat()">
+        <button class="btn-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 <span>Anemia Care</span> – Media Edukasi Deteksi Dini Anemia untuk Remaja Putri Indonesia
+    <br><small style="opacity:0.7; margin-top:4px; display:block;">Website ini bukan pengganti pemeriksaan medis. Konsultasikan kondisi Anda ke tenaga kesehatan.</small>
+  </footer>
+
+</div>
+
+<script>
+// ── NAVIGATION ──
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'chatbot' && !chatInitialized) initChat();
+}
+
+// ── FORM STEPS ──
+let currentStep = 1;
+let hbKnown = true;
+
+function goStep(n) {
+  if (n > currentStep) {
+    if (!validateStep(currentStep)) return;
+  }
+  document.getElementById(`panel-${currentStep}`).classList.remove('active');
+  document.getElementById(`step-ind-${currentStep}`).classList.remove('active');
+  document.getElementById(`step-ind-${currentStep}`).classList.add('done');
+  currentStep = n;
+  document.getElementById(`panel-${currentStep}`).classList.add('active');
+  document.getElementById(`step-ind-${currentStep}`).classList.remove('done');
+  document.getElementById(`step-ind-${currentStep}`).classList.add('active');
+}
+
+function validateStep(n) {
+  if (n === 1) {
+    const nama = document.getElementById('f-nama').value.trim();
+    const usia = document.getElementById('f-usia').value;
+    if (!nama) { alert('Nama kamu belum diisi ya! 😊'); return false; }
+    if (!usia || usia < 10 || usia > 35) { alert('Usia perlu diisi dengan benar ya! (10–35 tahun)'); return false; }
+  }
+  return true;
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('input').checked = !el.querySelector('input').checked;
+}
+
+function updateHb(val) {
+  document.getElementById('hb-display-val').textContent = parseFloat(val).toFixed(1);
+  const display = document.getElementById('hb-display-val');
+  display.style.color = val < 12 ? 'var(--rose)' : 'var(--mint)';
+}
+
+function toggleHbKnown(known) {
+  hbKnown = known;
+  document.getElementById('hb-yes').classList.toggle('active', known);
+  document.getElementById('hb-no').classList.toggle('active', !known);
+  document.getElementById('hb-slider-section').style.display = known ? 'block' : 'none';
+  document.getElementById('hb-unknown-section').style.display = known ? 'none' : 'block';
+}
+
+// ── RESULT PROCESSING ──
+function processResult() {
+  const nama = document.getElementById('f-nama').value.trim() || 'Kamu';
+  const usia = document.getElementById('f-usia').value || '-';
+  const tb = document.getElementById('f-tb').value || '-';
+  const bb = document.getElementById('f-bb').value || '-';
+  const hb = hbKnown ? parseFloat(document.getElementById('hb-slider').value) : null;
+
+  // Score gejala
+  let symScore = 0;
+  const checked = document.querySelectorAll('.sym-check:checked');
+  checked.forEach(c => symScore += parseInt(c.getAttribute('data-score')));
+  const symCount = checked.length;
+
+  // Determine result
+  let level, title, desc, color1, color2, icon, scorePercent;
+
+  if (hb !== null) {
+    if (hb >= 12) {
+      if (symScore <= 2) {
+        level = 'Normal'; icon = '✅';
+        title = 'Kamu Tidak Berisiko Anemia';
+        desc = 'Kadar Hb kamu normal dan gejala yang kamu alami tergolong ringan. Tetap jaga pola makan bergizi seimbang ya!';
+        color1 = '#2ecc71'; color2 = '#27ae60'; scorePercent = 15;
+      } else {
+        level = 'Risiko Ringan'; icon = '🟡';
+        title = 'Risiko Anemia Ringan';
+        desc = 'Kadar Hb kamu masih normal, namun gejala yang kamu rasakan perlu diperhatikan. Perbaiki pola makan dan istirahat yang cukup.';
+        color1 = '#f39c12'; color2 = '#d68910'; scorePercent = 45;
+      }
+    } else if (hb >= 10) {
+      level = 'Anemia Ringan'; icon = '⚠️';
+      title = 'Terindikasi Anemia Ringan';
+      desc = 'Kadar Hb kamu di bawah batas normal. Disarankan untuk meningkatkan konsumsi makanan tinggi zat besi dan berkonsultasi ke tenaga kesehatan.';
+      color1 = '#e67e22'; color2 = '#ca6f1e'; scorePercent = 65;
+    } else {
+      level = 'Anemia Sedang-Berat'; icon = '🔴';
+      title = 'Terindikasi Anemia Sedang/Berat';
+      desc = 'Kadar Hb kamu cukup rendah. Segera konsultasikan ke dokter atau puskesmas terdekat untuk pemeriksaan lebih lanjut dan penanganan yang tepat.';
+      color1 = '#e74c3c'; color2 = '#c0392b'; scorePercent = 85;
+    }
+  } else {
+    if (symScore === 0) {
+      level = 'Tidak Ada Gejala'; icon = '✅';
+      title = 'Tidak Ada Gejala Anemia';
+      desc = 'Kamu tidak melaporkan gejala anemia. Tetap jaga kesehatan dengan pola makan bergizi dan olahraga rutin!';
+      color1 = '#2ecc71'; color2 = '#27ae60'; scorePercent = 10;
+    } else if (symScore <= 3) {
+      level = 'Risiko Rendah'; icon = '💚';
+      title = 'Risiko Anemia Rendah';
+      desc = 'Beberapa gejala ringan terdeteksi. Perhatikan asupan gizi kamu, terutama makanan tinggi zat besi.';
+      color1 = '#1abc9c'; color2 = '#16a085'; scorePercent = 30;
+    } else if (symScore <= 6) {
+      level = 'Risiko Sedang'; icon = '🟡';
+      title = 'Risiko Anemia Sedang';
+      desc = 'Gejala yang kamu alami cukup banyak. Disarankan untuk segera memeriksa kadar Hb ke puskesmas atau klinik terdekat.';
+      color1 = '#f39c12'; color2 = '#d68910'; scorePercent = 55;
+    } else {
+      level = 'Risiko Tinggi'; icon = '🔴';
+      title = 'Risiko Anemia Tinggi';
+      desc = 'Kamu mengalami banyak gejala anemia. Segera konsultasikan ke tenaga kesehatan untuk pemeriksaan darah dan penanganan lebih lanjut.';
+      color1 = '#e74c3c'; color2 = '#c0392b'; scorePercent = 80;
+    }
+  }
+
+  const imt = (tb !== '-' && bb !== '-') ? (bb / ((tb/100) ** 2)).toFixed(1) : '-';
+
+  const reko = getRekomendasiMenu(level);
+  const saran = getSaran(level);
+
+  document.getElementById('result-container').innerHTML = `
+    <div class="result-hero" style="background: linear-gradient(135deg, ${color1}, ${color2});">
+      <div class="result-status-icon">${icon}</div>
+      <div class="result-badge">${level}</div>
+      <div class="result-name">Halo, ${nama}! 👋</div>
+      <div class="result-title">${title}</div>
+      <div class="result-desc">${desc}</div>
+    </div>
+
+    <div class="score-section">
+      <div class="score-label">Skor Risiko Anemia</div>
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+        <div class="score-num">${scorePercent}%</div>
+        <div style="flex:1;">
+          <div class="score-bar">
+            <div class="score-fill" id="score-fill-bar" style="width:0%; background:linear-gradient(90deg,${color1},${color2})"></div>
+          </div>
+          <div class="score-info"><span>Sangat Rendah</span><span>Sangat Tinggi</span></div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:var(--text-soft); font-weight:600;">
+        ${symCount} gejala terdeteksi ${hb !== null ? '• Hb: ' + hb.toFixed(1) + ' g/dL' : '• Kadar Hb: Tidak diketahui'}
+      </div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="ri-icon">📏</div>
+        <div class="ri-label">Tinggi Badan</div>
+        <div class="ri-val">${tb} cm</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-icon">⚖️</div>
+        <div class="ri-label">Berat Badan</div>
+        <div class="ri-val">${bb} kg</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-icon">🔢</div>
+        <div class="ri-label">IMT</div>
+        <div class="ri-val">${imt} ${imt !== '-' ? (imt < 18.5 ? '(Kurus)' : imt < 25 ? '(Normal)' : '(Lebih)') : ''}</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-icon">🩸</div>
+        <div class="ri-label">Kadar Hb</div>
+        <div class="ri-val">${hb !== null ? hb.toFixed(1) + ' g/dL' : 'Belum diketahui'}</div>
+      </div>
+    </div>
+
+    <div class="reko-card">
+      <div class="reko-title">🥗 Rekomendasi Menu & Tips Gizi</div>
+      <div class="reko-list">
+        ${reko.map(r => `<div class="reko-item"><div class="ri">${r.icon}</div> ${r.text}</div>`).join('')}
+      </div>
+    </div>
+
+    ${saran}
+
+    <div class="result-action">
+      <button class="btn-secondary" onclick="showSection('chatbot')">💬 Konsultasi Menu Lebih Lanjut</button>
+      <button class="btn-secondary" onclick="showSection('deteksi'); resetForm()">🔄 Cek Ulang</button>
+      <button class="btn-primary" onclick="showSection('edukasi')">📚 Baca Edukasi</button>
+    </div>
+  `;
+
+  showSection('hasil');
+
+  setTimeout(() => {
+    const bar = document.getElementById('score-fill-bar');
+    if (bar) bar.style.width = scorePercent + '%';
+  }, 300);
+}
+
+function getRekomendasiMenu(level) {
+  const base = [
+    { icon: '🫀', text: 'Konsumsi hati ayam 2–3×/minggu — sumber zat besi heme terbaik yang mudah diserap tubuh.' },
+    { icon: '🥬', text: 'Makan bayam tumis atau sayur bening bayam setiap hari sebagai sumber zat besi non-heme.' },
+    { icon: '🍊', text: 'Minum jus jeruk atau konsumsi buah kiwi/jambu biji bersamaan dengan makan — vitamin C meningkatkan penyerapan zat besi.' },
+    { icon: '🥚', text: 'Konsumsi 1–2 butir telur ayam per hari untuk tambahan protein dan zat besi.' },
+    { icon: '🫘', text: 'Tambahkan tempe atau tahu dalam menu harian sebagai sumber protein nabati dan zat besi.' },
+  ];
+  if (level.includes('Anemia') || level.includes('Tinggi')) {
+    return [
+      ...base,
+      { icon: '💊', text: 'Pertimbangkan suplemen tablet tambah darah (TTD) — tersedia gratis di puskesmas untuk remaja putri.' },
+      { icon: '☕', text: 'Hindari minum teh atau kopi saat atau setelah makan karena tanin menghambat penyerapan zat besi.' },
+    ];
+  }
+  return base;
+}
+
+function getSaran(level) {
+  if (level.includes('Anemia') && !level.includes('Ringan')) {
+    return `<div class="saran-box">
+      <div class="icon">🏥</div>
+      <div>
+        <h4>Segera Periksa ke Dokter</h4>
+        <p>Kadar Hb kamu cukup rendah dan memerlukan pemeriksaan medis lebih lanjut. Kunjungi puskesmas atau dokter terdekat untuk mendapatkan pemeriksaan darah lengkap dan penanganan yang tepat, termasuk kemungkinan suplementasi zat besi.</p>
+      </div>
+    </div>`;
+  }
+  if (level.includes('Sedang') || level.includes('Ringan')) {
+    return `<div class="saran-box">
+      <div class="icon">👩‍⚕️</div>
+      <div>
+        <h4>Disarankan Periksa ke Puskesmas</h4>
+        <p>Untuk hasil yang lebih akurat, disarankan kamu periksa kadar Hb ke puskesmas terdekat. Pemeriksaan darah sederhana bisa dilakukan dengan biaya terjangkau bahkan gratis dengan BPJS. Jangan tunda ya!</p>
+      </div>
+    </div>`;
+  }
+  return `<div class="saran-box" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7); border-left-color:#22c55e;">
+    <div class="icon">🌟</div>
+    <div>
+      <h4 style="color:#14532d;">Pertahankan Gaya Hidup Sehat!</h4>
+      <p style="color:#166534;">Status gizi kamu baik! Tetap jaga dengan makan bergizi seimbang, cukup istirahat, olahraga rutin, dan lakukan pemeriksaan Hb setidaknya setahun sekali ya.</p>
+    </div>
+  </div>`;
+}
+
+function resetForm() {
+  currentStep = 1;
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step').forEach(s => { s.classList.remove('active','done'); });
+  document.getElementById('panel-1').classList.add('active');
+  document.getElementById('step-ind-1').classList.add('active');
+  ['f-nama','f-usia','f-tb','f-bb'].forEach(id => document.getElementById(id).value = '');
+  document.querySelectorAll('.sym-check').forEach(c => { c.checked = false; c.closest('.symptom-check').classList.remove('checked'); });
+  document.getElementById('hb-slider').value = 11;
+  updateHb(11);
+  toggleHbKnown(true);
+}
+
+// ── CHATBOT ──
+let chatInitialized = false;
+const ayla = {
+  greeting: "Halo! 😊 Aku Ayla, asisten gizi virtual kamu! Aku siap bantu kamu seputar anemia dan rekomendasi menu tinggi zat besi. Ada yang bisa aku bantu hari ini?",
+  responses: {
+    'makanan': "Berikut makanan tinggi zat besi yang aku rekomendasikan ya! 🥗\n\n🫀 **Hati ayam** – sumber Fe heme terbaik (~9 mg/100g)\n🥩 **Daging merah** – mudah diserap tubuh\n🥬 **Bayam** – sayuran hijau andalan\n🫘 **Kacang merah & tempe** – sumber nabati\n🐟 **Ikan tuna & salmon** – protein + zat besi\n🥚 **Telur ayam** – praktis setiap hari\n\n💡 Tip penting: kombinasikan dengan vitamin C (jeruk, jambu, tomat) agar penyerapan Fe meningkat hingga 3x lipat!",
+    'pusing': "Aduh, sering pusing memang nggak nyaman ya... 😟\n\nPusing bisa jadi tanda anemia, terutama kalau kamu juga sering:\n• Merasa lemas/mudah lelah\n• Wajah terlihat pucat\n• Susah konsentrasi\n\nCoba pastikan kamu:\n✅ Makan teratur 3x sehari\n✅ Tidur cukup 7–8 jam\n✅ Minum air putih minimal 8 gelas\n✅ Konsumsi makanan tinggi Fe seperti hati ayam atau bayam\n\nKalau pusing berlanjut, sebaiknya periksa ke puskesmas ya! 💙",
+    'menu': "Ini contoh menu seminggu tinggi zat besi buat kamu! 🍽️\n\n**Senin:** Nasi + hati ayam bumbu + bayam bening + jeruk\n**Selasa:** Nasi + ikan tuna goreng + tempe + tumis kangkung\n**Rabu:** Nasi + daging sapi + tahu + sayur sop\n**Kamis:** Nasi + telur dadar + kacang merah + jus jambu\n**Jumat:** Nasi + ayam bakar + tempe + bayam tumis\n**Sabtu:** Nasi + ikan lele + tahu goreng + lalapan\n**Minggu:** Nasi + hati ayam + sayur bening + pisang\n\n💡 Selalu tambahkan buah atau minuman vitamin C di setiap makan ya!",
+    'vitamin': "Vitamin C itu sahabat zat besi lho! 💊✨\n\n**Sumber terbaik Vitamin C:**\n🍊 Jeruk manis – mudah didapat\n🍋 Jeruk nipis – bisa untuk minum hangat\n🍓 Jambu biji – vitamin C super tinggi!\n🍅 Tomat – mudah dicampur masakan\n🥦 Brokoli & paprika – sayuran tinggi vit C\n\n**Tips penggunaan:**\n• Minum jus jeruk bersamaan saat makan makanan mengandung Fe\n• Hindari teh/kopi saat makan karena menghambat penyerapan\n• Suplemen vitamin C 100–500mg/hari jika kurang dari makanan\n\nCukup simpel kan? 😊",
+    'ttd': "Tablet Tambah Darah (TTD) itu penting banget buat remaja putri! 💊\n\n**Fakta TTD:**\n• Mengandung 60 mg zat besi + asam folat\n• Diminum 1 tablet/minggu untuk pencegahan\n• Gratis untuk siswi di puskesmas atau sekolah!\n\n**Cara minum yang benar:**\n✅ Minum malam sebelum tidur (mengurangi efek mual)\n✅ Telan dengan air putih atau jus jeruk\n❌ Jangan dengan teh, kopi, atau susu\n✅ Rutin diminum meski belum ada gejala anemia\n\nUdah dapat TTD dari sekolah/puskesmas belum? 😊",
+    'default': ["Terima kasih sudah bertanya! 😊 Untuk informasi lebih lengkap, kamu bisa:\n\n• Cek risiko anemia kamu di menu **Cek Risiko**\n• Baca edukasi lengkap di menu **Edukasi**\n• Konsultasikan ke dokter atau ahli gizi di puskesmas terdekat\n\nAda pertanyaan lain seputar anemia atau gizi? Aku siap bantu! 💙",
+    "Wah, pertanyaan yang bagus! 🌟 Intinya, untuk mencegah anemia kamu perlu:\n\n1️⃣ Makan makanan tinggi zat besi setiap hari\n2️⃣ Kombinasikan dengan vitamin C\n3️⃣ Hindari teh/kopi saat makan\n4️⃣ Minum TTD rutin seminggu sekali\n5️⃣ Periksa Hb setidaknya setahun sekali\n\nMau tahu lebih banyak tentang yang mana? 😊"]
+  }
+};
+
+let defaultIdx = 0;
+function initChat() {
+  chatInitialized = true;
+  const messages = document.getElementById('chatMessages');
+  messages.innerHTML = '';
+  addMessage('bot', ayla.greeting);
+}
+
+function addMessage(role, text, time) {
+  const messages = document.getElementById('chatMessages');
+  const now = time || new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  const formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  
+  const row = document.createElement('div');
+  row.className = `msg-row ${role === 'user' ? 'user' : ''}`;
+  row.innerHTML = `
+    ${role !== 'user' ? '<div class="msg-avatar">🤖</div>' : ''}
+    <div class="msg-col">
+      <div class="msg-bubble">${formatted}</div>
+      <div class="msg-time">${now}</div>
+    </div>
+    ${role === 'user' ? '<div class="msg-avatar">👧</div>' : ''}
+  `;
+  messages.appendChild(row);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping() {
+  const messages = document.getElementById('chatMessages');
+  const typing = document.createElement('div');
+  typing.className = 'msg-row'; typing.id = 'typing-ind';
+  typing.innerHTML = `<div class="msg-avatar">🤖</div><div class="msg-col"><div class="msg-bubble typing"><span></span><span></span><span></span></div></div>`;
+  messages.appendChild(typing);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-ind');
+  if (t) t.remove();
+}
+
+function getResponse(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('makanan') || m.includes('makan') || m.includes('anemia') || m.includes('zat besi') || m.includes('fe')) return ayla.responses['makanan'];
+  if (m.includes('pusing') || m.includes('lemas') || m.includes('lelah') || m.includes('pucat') || m.includes('gejala')) return ayla.responses['pusing'];
+  if (m.includes('menu') || m.includes('minggu') || m.includes('jadwal') || m.includes('seminggu')) return ayla.responses['menu'];
+  if (m.includes('vitamin c') || m.includes('jeruk') || m.includes('jambu') || m.includes('vitamin')) return ayla.responses['vitamin'];
+  if (m.includes('ttd') || m.includes('tablet') || m.includes('suplemen') || m.includes('obat')) return ayla.responses['ttd'];
+  const def = ayla.responses['default'];
+  return def[defaultIdx++ % def.length];
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMessage('user', msg);
+  input.value = '';
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMessage('bot', getResponse(msg));
+  }, 1000 + Math.random() * 600);
+}
+
+function sendQuick(btn) {
+  const msg = btn.textContent;
+  addMessage('user', msg);
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMessage('bot', getResponse(msg));
+  }, 900 + Math.random() * 500);
+}
+
+// Init
+window.onload = () => {
+  updateHb(11);
+};
+</script>
+
+</body>
+</html>
